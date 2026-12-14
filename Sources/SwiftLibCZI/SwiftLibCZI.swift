@@ -255,7 +255,7 @@ public struct Rect: Sendable {
         IntRectInterop(x: Int32(x), y: Int32(y), w: Int32(w), h: Int32(h))
     }
     
-    init(x: Int, y: Int, w: Int, h: Int) {
+    public init(x: Int, y: Int, w: Int, h: Int) {
         self.x = x
         self.y = y
         self.w = w
@@ -649,6 +649,8 @@ public class CZIReader {
         try checkLibCZIErrorCode(libCZI_ReaderReadSubBlock(internalReader, 0, &internalSubBlock))
         var internalBlockInfo = SubBlockInfoInterop()
         try checkLibCZIErrorCode(libCZI_SubBlockGetInfo(internalSubBlock, &internalBlockInfo))
+        
+        interopPointer.deallocate()
         
         return Statistics(
             subBlockCount: Int(interopStatistics.sub_block_count),
